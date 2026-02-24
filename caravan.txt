@@ -1,0 +1,285 @@
+PROJECT CARAVAN-----
+supporting mail- sumitwebdev2025@gmail.com, Webdev@2025
+
+*****firebase rules-
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+  
+    // Allow company to read/write their own document
+    match /companies/{companyId} {
+      allow read, write: if request.auth != null && request.auth.uid == companyId
+                         || request.auth.token.email == "sanjumukherjee786@gmail.com";
+    }
+
+    // Allow user to access their own user profile
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}
+
+-------------------------------------------------------------------------------------------
+****** // src/firebase.js
+import { initializeApp } from "firebase/app";
+import { getAuth, GoogleAuthProvider } from "firebase/auth";
+import { getFirestore } from "firebase/firestore";
+import { getAnalytics } from "firebase/analytics";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCzOWUGJrzC2-p7G-35piavRnHWyH7r_BI",
+  authDomain: "caravan-10106.firebaseapp.com",
+  projectId: "caravan-10106",
+  storageBucket: "caravan-10106.firebasestorage.app",
+  messagingSenderId: "408499745672",
+  appId: "1:408499745672:web:c8132ab1f45e0742e6403d",
+  measurementId: "G-H427HW2RN6"
+};
+
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+const db = getFirestore(app);
+
+export { auth, provider, db };
+----------------------------------------------------------------------------------------------
+
+*** while registarion use captcha---------->
+6LcfznUrAAAAAIhXhU4ihE_i9nxTw-gw-Yhuc3ru   ->site key
+6LcfznUrAAAAAPBUI9VGq_zCEMcsrxCWSLs9xJwa      -> secrate key
+
+ Step 1: Register for reCAPTCHA v2
+Go to: https://www.google.com/recaptcha/admin/create
+
+---------------------------------------------------------------------------------------------------
+****firebase database types------>
+admin collection-
+email
+"sumitwebdev2025@gmail.com"
+(string)
+lastLogin
+"2025-07-03T09:16:47.104Z"
+(string)
+name
+"Sumit webdev"
+(string)
+photoURL
+"https://lh3.googleusercontent.com/a/ACg8ocKUU5BV9VSmvlRS4q_vSfg7vi0WmnfW2u4LOexK4RoGyZCltg=s96-c"
+(string)
+uid
+"PtcQ5aG9rMdFxL43CutS1sFpW1M2"
+
+-------------------------------------
+
+users collection-
+email
+"sumitwebdev2025@gmail.com"
+(string)
+lastLogin
+"2025-07-03T09:16:47.104Z"
+(string)
+name
+"Sumit webdev"
+(string)
+photoURL
+"https://lh3.googleusercontent.com/a/ACg8ocKUU5BV9VSmvlRS4q_vSfg7vi0WmnfW2u4LOexK4RoGyZCltg=s96-c"
+(string)
+uid
+"PtcQ5aG9rMdFxL43CutS1sFpW1M2"
+
+-------------------------------------
+companies collection-
+additional
+"add info"
+(string)
+address
+"birati"
+(string)
+company
+"abc pvt ltd"
+(string)
+createdAt
+"2025-07-03T09:15:06.944Z"
+(string)
+email
+"sumitwebdev2025@gmail.com"
+(string)
+image
+"data:image/jpeg;base64,
+(string)
+password
+"abc"
+(string)
+phone
+"7998082902"
+(string)
+services
+"fuhkca"
+(string)
+signature
+"data:image/png;base64,
+stallCategory
+"Art"
+(string)
+type
+"Tech"
+------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+Commercial Agreement
+This Commercial Agreement ('Agreement') is made and entered into on this 3rd July, 2025 by and
+between:
+“CARAVAN EVENTS", a registered LLP under the Limited Liability Partnership Act, 2008, situated and
+based out of Kolkata, West Bengal, India with its registered address at 309, RN Avenue, Near Ekta
+Club, Sodepur, Kolkata-700112, and herein represented by its Partners/signatories, Rajib Das and
+Arghya De, hereinafter referred to as PARTY 1.
+AND
+Sumit for testing, a [Sole Proprietorship /Partnership/Company] form of business, situated and
+based out of Testing address and herein represented by its Owner as PARTY 2.
+1. Definitions and Interpretation
+For the purposes of this Agreement, the following terms shall have the meanings set out below:
+✓ 'Products': Tangible goods/items/services to be sold and supplied by Party No. 2 to Party No. 1 and its
+external stakeholders.
+'Confidential Information': Any information disclosed during this Agreement, including trade secrets,
+customer lists, pricing strategies, intellectual property, and business plans.
+'Output of Business in lieu of PARTY 2': Any business output is not guaranteed and is not under the sole
+control of PARTY 1.
+'EVENT': Refers to the tenure of 13th to 15th June 2025 at Rashbehari Suhrid Sangha, Kolkata-700029,
+organized by PARTY 1.
+2. Purpose of the Agreement
+This Agreement is entered into for the purpose of defining the commercial relationship between the
+Parties in relation to the provision and receipt of [Product(s)/Service(s)], as outlined in this Agreement.
+Further, it is to be noted here that similar forms of business arising out in the EVENT mentioned herein
+shall and will be allowed and can co-exist.
+3. Scope of Work and Deliverables
+3.1 Services Provided by PARTY 1 (CARAVAN EVENTS)
+During the course of the Event on the mentioned dates herein, CARAVAN EVENTS shall provide the
+following services:
+CCTV
+Security professionals
+Temporary structured stalls to operate business within the said tenure of the Event
+3.2 Deliverables by PARTY 2
+Party 2 agrees to deliver the following Products/Services throughout the course of the mentioned Event:
+Products:
+Testing services
+Both Parties agree that any amendments to the Product(s)/Services, including modifications, additional
+work, or variations, shall be mutually agreed upon and shall be incorporated as amendments to this
+Agreement, if required.
+4. Payment Terms
+4.1 Invoicing
+Party 1 shall issue invoices for Products/Services rendered. Each invoice shall include:
+Invoice number
+Date of issue
+Description of Products/Services provided
+Quantity and unit price
+Total amount due
+Payment due date
+4.2 Payment Method
+Payment for the Products/Services shall be made by Party 2 to Party 1 via [e.g., bank transfer, Cheque,
+demand draft, etc.] to the following bank account:
+Bank Name: HDFC BANK
+Account Number: 50200091289123
+IFSC Code: HDFC0002667
+Beneficiary Name: Caravan Event Management
+4.4 Payment Schedule
+✓ Advance Payment: An advance payment of INR 6,000/- or 30% [whichever is higher] of the Total Booking
+amount shall be paid by Party 2 at the time of signing and consenting of this Agreement or as may be
+mutually decided herein. It is to be noted and mutually agreed herein that any consideration paid in
+terms of "Advance payment" shall and will not be refunded, at any circumstance.
+☑ Installment 1: The remaining 50% of the Total Booking amount shall be paid on or before 20th of May,
+2025 via [e.g., bank transfer, Cheque, demand draft, etc.) to the above mentioned Bank Account.
+Installment 2: The Balance 20% shall be paid on or before 5th of June, 2025 via [e.g., bank transfer,
+Cheque, demand draft, etc.] to the above mentioned Bank Account.
+It is to be noted herein and adhered to strictly, that in case of failure of payment of the total Booking
+Amount to PARTY 1 within the stipulated time as has been specified within the scope of this Agreement,
+after the Advance Payment has been completed by PARTY 2, the Booking shall be considered as a
+FAILED TRANSACTION and no refund of the Advance Amount shall be paid and borne by PARTY 1 here.
+4.5 Таxes
+All payments under this Agreement are exclusive of any applicable taxes (including Goods and Services Tax,
+or GST) which shall be paid by Party 2 in addition to the agreed amounts, as per applicable laws in India.
+5. Term and Termination
+5.1 Term
+This Agreement shall commence on the 13th of June, 2025 and shall remain in effect for a period of 3
+(Three) days concluding on 15th of June, 2025, unless earlier terminated in accordance with this Agreement.
+5.2 Termination by Either Party
+Either Party may terminate this Agreement upon 5 days' written notice to the other Party, with or without
+cause. In case of termination, Party 2 shall pay Party 1 for all Products/Services delivered up to the
+termination date.
+5.3 Termination for Breach
+Either Party may terminate this Agreement immediately if the other Party commits a material breach of
+any of its obligations under this Agreement, and fails to cure such breach within 1 day after receiving
+written notice of the breach.
+6. Confidentiality
+Each Party agrees to maintain the confidentiality of the other Party's Confidential Information during the
+term of this Agreement and for 2 (Two) years following its termination. The Parties shall not disclose such
+Confidential Information to any third party without the prior written consent of the disclosing Party, except
+where required by law.
+The confidentiality obligations shall not apply to information that:
+Was publicly available at the time of disclosure, or becomes publicly available without any breach of this
+Agreement.
+Was rightfully received from a third party without an obligation of confidentiality.
+Is independently developed by the receiving Party without reference to the disclosing Party's
+Confidential Information.
+9. Force Majeure
+Neither Party shall be held liable for any failure or delay in the performance of its obligations under this
+Agreement due to causes beyond its reasonable control, including but not limited to natural disasters, acts
+of terrorism, war, governmental actions, or labour disputes.
+10. Dispute Resolution
+10.1 Amicable Settlement
+In the event of any dispute or disagreement arising out of or relating to this Agreement, the Parties agree
+to attempt to resolve the dispute amicably through mutual negotiations within 21 days.
+10.2 Arbitration
+If the dispute cannot be resolved amicably, the Parties agree to submit the dispute to binding arbitration in
+accordance with the Indian Arbitration and Conciliation Act, 1996. The place of arbitration shall be Kolkata,
+West Bengal, India, and the arbitration shall be conducted in English.
+11. Governing Law
+This Agreement shall be governed by, and construed in accordance with, the laws of India. Any legal
+proceedings arising out of this Agreement shall be subject to the exclusive jurisdiction of the courts located
+in Kolkata, West Bengal, India.
+12.1 Amendments
+12. Miscellaneous
+This Agreement may only be amended in writing, signed by authorized representatives of both Parties.
+12.2 Entire Agreement
+This Agreement, along with any schedules or exhibits attached hereto, constitutes the entire understanding
+between the Parties and supersedes all prior agreements or understandings, whether oral or written.
+12.3 Severability
+If any provision of this Agreement is found to be invalid or unenforceable by a court of competent
+jurisdiction, the remainder of the Agreement shall remain in full force and effect.
+IN WITNESS WHEREOF
+The Parties hereto have executed this Commercial Agreement on the day and year first above written.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
